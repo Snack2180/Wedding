@@ -34,24 +34,24 @@ $('#share').onclick=async()=>{
  catch(e){if(e.name==='AbortError')return}
  await copyValue(location.href,'#shareNote');
 };
-// 버튼을 누르면 직접 합성한 아르페지오를 연주한다.
-let audio,timer,beat=0;
-const chords=[[48,55,64,67,74,67,64,55],[43,55,62,71,69,67,62,55],[45,52,60,64,72,71,67,64],[41,48,60,64,69,67,64,60],[40,47,59,64,67,71,67,64],[45,52,60,64,69,72,76,72],[41,48,57,60,65,69,67,64],[43,50,59,62,67,69,62,59]];
-function play(){
- const note=chords[Math.floor(beat/8)%8][beat%8],t=audio.currentTime;
- for(const [harmonic,volume] of [[1,.105],[2,.025],[3,.009]]){
- const tone=audio.createOscillator(),gain=audio.createGain();
- tone.frequency.value=440*2**((note-69)/12)*harmonic;
- gain.gain.setValueAtTime(0,t);gain.gain.linearRampToValueAtTime(volume,t+.019);
- gain.gain.exponentialRampToValueAtTime(.00001,t+3.6/harmonic);
- tone.connect(gain).connect(audio.destination);tone.start();tone.stop(t+3.7);
- }
- beat++;
+// 우리의 봄 — 피아노와 스트링
+const song=new Audio();
+song.preload='none';
+song.src='spring.mp3';
+song.loop=true;
+song.volume=.45;
+const musicButton=$('#music');
+function musicState(){
+ musicButton.setAttribute('aria-pressed',String(!song.paused));
+ musicButton.ariaLabel=song.paused?'우리의 봄 재생':'우리의 봄 일시정지';
+ musicButton.textContent=song.paused?'♫':'Ⅱ';
+ musicButton.title=musicButton.ariaLabel;
 }
-$('#music').onclick=async function(){
- if(timer){clearInterval(timer);timer=null;await audio.suspend()}
- else{audio??=new AudioContext();await audio.resume();play();timer=setInterval(play,460)}
- this.ariaPressed=String(!!timer);this.ariaLabel=timer?'배경음악 일시정지':'배경음악 재생';this.textContent=timer?'Ⅱ':'♫';
+song.onplaying=song.onpause=musicState;
+musicState();
+musicButton.onclick=async()=>{
+ if(!song.paused){song.pause();return}
+ try{await song.play()}catch{musicButton.textContent='↻';musicButton.ariaLabel='음악 다시 재생'}
 };
 // Supabase 프로젝트 URL 및 공개용 키만 설정한다.
 const project='', publishableKey='';
@@ -112,8 +112,8 @@ document.addEventListener('click',e=>{
 
 
 
-function openAlbum(){
- if(scrollY>0 || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate)return;
+function openAlbum(manual=false){
+ if(!Element.prototype.animate || (!manual && (scrollY>0 || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches)))return;
  const header=$('header');
  header.style.animation='none';
  const intro=document.createElement('button');
@@ -126,7 +126,7 @@ function openAlbum(){
    window.removeEventListener('scroll',cleanup);
    clearTimeout(timeout);
  };
- const timeout=setTimeout(cleanup,5200);
+ let timeout=setTimeout(cleanup,10000);
  intro.onclick=cleanup;
  window.addEventListener('scroll',cleanup,{passive:true,once:true});
  const tiles=shots.map(shot=>{
@@ -146,7 +146,7 @@ function openAlbum(){
  lettering.innerHTML='<svg aria-hidden="true" viewBox="0 0 320 145" style="width:min(80vw,365px);transform:rotate(-8deg);fill:none;stroke:#fff4e4;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4"><path pathLength="1" d="M42 68 C5 25 150 -6 119 34 C104 56 64 117 35 107 C15 99 51 86 81 101 S161 142 215 109"/><path pathLength="1" d="M149 66 C132 55 105 103 127 100 C147 98 157 55 143 68 C132 83 155 85 172 67 Q154 138 195 69 C188 83 205 79 214 72 C233 55 211 56 202 79 C191 114 227 95 245 82 Q273 65 301 74"/></svg><span style="font:11px Georgia;letter-spacing:5px">WE ARE GETTING MARRIED</span>';
  intro.append(lettering);
  const play=()=>{
-   if(!intro.isConnected)return;
+   if(!intro.isConnected)return; clearTimeout(timeout); timeout=setTimeout(cleanup,5000);
    fit();
    tiles.forEach((el,i)=>el.animate([
     {opacity:0,scale:'1.09'},{opacity:.86,offset:.35},{opacity:.58,scale:'1'}
@@ -162,4 +162,12 @@ function openAlbum(){
  img.src='gallery.png';
  img.decode().then(play,cleanup);
 }
+const replay=document.createElement('button');
+replay.textContent='↻ 오프닝 다시 보기';
+replay.style.cssText='position:absolute;top:16px;left:12px;font:12px sans-serif;background:#18221899;color:white;padding:10px 13px;border-radius:22px';
+$('header').append(replay);
+replay.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});openAlbum(true)};
 openAlbum();
+
+
+
