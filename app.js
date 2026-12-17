@@ -47,12 +47,25 @@ function musicState(){
  musicButton.textContent=song.paused?'♫':'Ⅱ';
  musicButton.title=musicButton.ariaLabel;
 }
-song.onplaying=song.onpause=musicState;
+let autoStart=true;
+function stopAutoStart(){
+ autoStart=false;
+ for(const type of ['touchend','click','keydown'])document.removeEventListener(type,tryMusic,true);
+}
+async function tryMusic(event){
+ if(!autoStart || event?.target?.closest?.('#music') || (event?.type==='keydown' && !['Enter',' '].includes(event.key)))return;
+ try{await song.play();stopAutoStart()}catch{musicState()}
+}
+song.onplaying=()=>{stopAutoStart();musicState()};
+song.onpause=musicState;
 musicState();
 musicButton.onclick=async()=>{
+ stopAutoStart();
  if(!song.paused){song.pause();return}
  try{await song.play()}catch{musicButton.textContent='↻';musicButton.ariaLabel='음악 다시 재생'}
 };
+for(const type of ['touchend','click','keydown'])document.addEventListener(type,tryMusic,{capture:true,passive:true});
+tryMusic();
 // Supabase 프로젝트 URL 및 공개용 키만 설정한다.
 const project='', publishableKey='';
 const online=!!(project&&publishableKey),local=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
