@@ -1,20 +1,46 @@
 const viewer=$('dialog'), shots=[...document.querySelectorAll('.album button')];
+const more=['결혼반지','카라 부케를 든 신부','신랑의 부토니에','꽃이 핀 정원 예식장','춤추는 두 사람','나무 아래 걷는 두 사람'];
+const total=shots.length+more.length;
+const badge=document.createElement('span');
+badge.textContent='+'+more.length;
+badge.style.cssText='display:grid;place-items:center;width:100%;height:100%;background:#171c1266;color:white;font:30px Georgia';
+shots[3].style.padding='0';
+shots[3].append(badge);
+shots[3].ariaLabel+=' · 사진 6장 더 보기';
+const image=$('dialog .photo'), counter=document.createElement('span');
+counter.setAttribute('aria-live','polite');
+counter.style.cssText='position:absolute;right:12px;top:12px;color:white;background:#151a10aa;border-radius:22px;font:14px Georgia;padding:6px 13px;pointer-events:none';
+viewer.append(counter);
+viewer.setAttribute('aria-label','웨딩 갤러리');
+image.style.touchAction='pan-y pinch-zoom';
+const preload=new Image();
 let current=0;
 function show(i){
- current=(i+4)%4;
- const image=$('dialog .photo');
- image.style.backgroundPosition=getComputedStyle(shots[current]).backgroundPosition;
- image.setAttribute('aria-label',shots[current].ariaLabel);
+ current=(i+total)%total;
+ const j=current-shots.length;
+ if(!preload.getAttribute('src'))preload.src='moments.webp';
+ image.style.backgroundImage=j<0?'':'url(moments.webp)';
+ image.style.backgroundSize=j<0?'':'301% auto';
+ image.style.backgroundPosition=j<0?getComputedStyle(shots[current]).backgroundPosition:(j%3*50)+'% '+(j<3?0:100)+'%';
+ image.setAttribute('aria-label',j<0?shots[current].ariaLabel.split(' 확대')[0]:more[j]);
+ counter.textContent=(current+1)+' / '+total;
  if(!viewer.open)viewer.showModal();
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)image.animate([{opacity:.65},{opacity:1}],{duration:180});
 }
 shots.forEach((el,i)=>el.onclick=()=>show(i));
 $('#prev').onclick=()=>show(current-1);
 $('#next').onclick=()=>show(current+1);
 $('#close').onclick=()=>viewer.close();
 viewer.onkeydown=e=>{if(e.key==='ArrowRight')show(current+1);if(e.key==='ArrowLeft')show(current-1)};
-let x0;
-viewer.ontouchstart=e=>x0=e.touches[0].clientX;
-viewer.ontouchend=e=>{const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>45)show(current-Math.sign(dx))};
+let swipe;
+image.ontouchstart=e=>{swipe=e.touches.length===1?e.touches[0]:null};
+image.ontouchcancel=()=>{swipe=null};
+image.ontouchend=e=>{
+ if(!swipe)return;
+ const point=e.changedTouches[0],dx=point.clientX-swipe.clientX,dy=point.clientY-swipe.clientY;
+ swipe=null;
+ if(Math.abs(dx)>40 && Math.abs(dx)>Math.abs(dy))show(current-Math.sign(dx));
+};
 function remaining(now){
  const s=Math.ceil((+start-now)/1000);
  if(s<=0)return '함께해 주셔서 감사합니다';

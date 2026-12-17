@@ -79,7 +79,7 @@ $('#month').textContent=y+'년 '+m+'월';
 $('.grid').innerHTML=[...days,...Array(new Date(Date.UTC(y,m-1,1)).getUTCDay()).fill(''),...Array.from({length:new Date(Date.UTC(y,m,0)).getUTCDate()},(_,i)=>i+1)].map(v=>v===n?'<b>'+v+'</b>':'<span>'+v+'</span>').join('');
 const stamp=t=>t.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',start=new Date(day+'T'+time+':00+09:00');
 $('#calendar').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding//KO','BEGIN:VEVENT','UID:'+day+'-wedding@invitation.local','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'SUMMARY:'+document.title,'LOCATION:'+hall+' '+address,'END:VEVENT','END:VCALENDAR',''].join('\r\n'));
-</script><script src="app.js?v=wildflowers3"></script></html>
+</script><script src="app.js?v=gallery10"></script></html>
 
 
 
