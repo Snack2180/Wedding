@@ -27,23 +27,23 @@ async function copyValue(value,target){
  try{await navigator.clipboard.writeText(value);$(target).textContent='복사했습니다.'}
  catch{prompt('길게 눌러 복사해 주세요.',value)}
 }
-document.querySelectorAll('details button').forEach(el=>el.onclick=()=>copyValue(el.previousElementSibling.textContent,'#giftStatus'));
+document.querySelectorAll('details button').forEach(el=>el.onclick=()=>copyValue(el.previousElementSibling.textContent.replace(/-/g,''),'#giftStatus'));
 $('#share').onclick=async()=>{
  if(location.protocol==='file:'){$('#shareNote').textContent='웹에 게시한 뒤 링크를 공유할 수 있습니다.';return}
  try{if(navigator.share)return await navigator.share({title:document.title,text:document.title,url:location.href})}
  catch(e){if(e.name==='AbortError')return}
  await copyValue(location.href,'#shareNote');
 };
-// Reverie · Scott Buckley — 피아노와 스트링
+// Wildflowers · Scott Buckley — 피아노와 스트링
 const song=new Audio();
 song.preload='none';
-song.src='reverie.mp3';
+song.src='wildflowers.mp3';
 song.loop=true;
 song.volume=.65;
 const musicButton=$('#music');
 function musicState(){
  musicButton.setAttribute('aria-pressed',String(!song.paused));
- musicButton.ariaLabel=song.paused?'Reverie · Scott Buckley 재생':'Reverie · Scott Buckley 일시정지';
+ musicButton.ariaLabel=song.paused?'Wildflowers · Scott Buckley 재생':'Wildflowers · Scott Buckley 일시정지';
  musicButton.textContent=song.paused?'♫':'Ⅱ';
  musicButton.title=musicButton.ariaLabel;
 }
@@ -168,6 +168,7 @@ replay.style.cssText='position:absolute;top:16px;left:12px;font:12px sans-serif;
 $('header').append(replay);
 replay.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});openAlbum(true)};
 openAlbum();
+
 
 
 
