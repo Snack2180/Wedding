@@ -111,3 +111,55 @@ document.addEventListener('click',e=>{
 });
 
 
+
+function openAlbum(){
+ if(scrollY>0 || location.hash || matchMedia('(prefers-reduced-motion: reduce)').matches || !Element.prototype.animate)return;
+ const header=$('header');
+ header.style.animation='none';
+ const intro=document.createElement('button');
+ intro.id='opening';
+ intro.setAttribute('aria-label','오프닝 건너뛰기');
+ intro.style.cssText='position:absolute;inset:0;z-index:1;width:100%;height:100%;background:#192019;color:#fff8ed;padding:0;display:grid;grid-template:1fr 1fr / 1fr 1fr;overflow:hidden';
+ header.prepend(intro);
+ const cleanup=()=>{
+   intro.remove();
+   window.removeEventListener('scroll',cleanup);
+   clearTimeout(timeout);
+ };
+ const timeout=setTimeout(cleanup,5200);
+ intro.onclick=cleanup;
+ window.addEventListener('scroll',cleanup,{passive:true,once:true});
+ const tiles=shots.map(shot=>{
+   const tile=document.createElement('span');
+   tile.style.cssText='position:relative;overflow:hidden';
+   const photo=document.createElement('span');
+   photo.className='photo';
+   photo.style.cssText='position:absolute;top:50%;left:50%;width:100%;height:auto;min-width:100%;transform:translate(-50%,-50%)';
+   photo.style.backgroundPosition=getComputedStyle(shot).backgroundPosition;
+   tile.append(photo);intro.append(tile);
+   return photo;
+ });
+ const fit=()=>tiles.forEach(el=>el.style.width=Math.max(header.clientWidth,header.clientHeight)/2+2+'px');
+ fit();
+ const lettering=document.createElement('span');
+ lettering.style.cssText='position:absolute;inset:0;display:grid;place-content:center;background:linear-gradient(transparent,#12170f66 50%,transparent);width:100%';
+ lettering.innerHTML='<svg aria-hidden="true" viewBox="0 0 320 145" style="width:min(80vw,365px);transform:rotate(-8deg);fill:none;stroke:#fff4e4;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.4"><path pathLength="1" d="M42 68 C5 25 150 -6 119 34 C104 56 64 117 35 107 C15 99 51 86 81 101 S161 142 215 109"/><path pathLength="1" d="M149 66 C132 55 105 103 127 100 C147 98 157 55 143 68 C132 83 155 85 172 67 Q154 138 195 69 C188 83 205 79 214 72 C233 55 211 56 202 79 C191 114 227 95 245 82 Q273 65 301 74"/></svg><span style="font:11px Georgia;letter-spacing:5px">WE ARE GETTING MARRIED</span>';
+ intro.append(lettering);
+ const play=()=>{
+   if(!intro.isConnected)return;
+   fit();
+   tiles.forEach((el,i)=>el.animate([
+    {opacity:0,scale:'1.09'},{opacity:.86,offset:.35},{opacity:.58,scale:'1'}
+   ],{duration:2300,delay:i*250,easing:'ease-out',fill:'both'}));
+   lettering.querySelectorAll('path').forEach((el,i)=>{
+     el.style.strokeDasharray='1';
+     el.animate([{strokeDashoffset:1},{strokeDashoffset:0}],{duration:i?1060:900,delay:i?1760:920,fill:'both'});
+   });
+   lettering.lastChild.animate([{opacity:0,translate:'0 7px'},{opacity:1,translate:'0 0'}],{delay:2350,duration:650,fill:'both'});
+   intro.animate([{opacity:1},{opacity:0}],{delay:3310,duration:880,easing:'ease-in-out',fill:'forwards'}).onfinish=cleanup;
+ };
+ const img=new Image();
+ img.src='gallery.png';
+ img.decode().then(play,cleanup);
+}
+openAlbum();
