@@ -34,16 +34,16 @@ $('#share').onclick=async()=>{
  catch(e){if(e.name==='AbortError')return}
  await copyValue(location.href,'#shareNote');
 };
-// 우리의 봄 — 피아노와 스트링
+// Reverie · Scott Buckley — 피아노와 스트링
 const song=new Audio();
 song.preload='none';
-song.src='spring.mp3';
+song.src='reverie.mp3';
 song.loop=true;
-song.volume=.45;
+song.volume=.65;
 const musicButton=$('#music');
 function musicState(){
  musicButton.setAttribute('aria-pressed',String(!song.paused));
- musicButton.ariaLabel=song.paused?'우리의 봄 재생':'우리의 봄 일시정지';
+ musicButton.ariaLabel=song.paused?'Reverie · Scott Buckley 재생':'Reverie · Scott Buckley 일시정지';
  musicButton.textContent=song.paused?'♫':'Ⅱ';
  musicButton.title=musicButton.ariaLabel;
 }
@@ -168,6 +168,7 @@ replay.style.cssText='position:absolute;top:16px;left:12px;font:12px sans-serif;
 $('header').append(replay);
 replay.onclick=()=>{window.scrollTo({top:0,behavior:'instant'});openAlbum(true)};
 openAlbum();
+
 
 
 
