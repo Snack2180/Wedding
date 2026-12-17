@@ -1,0 +1,84 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>김하늘 &amp; 한봄</title>
+<style>
+*{box-sizing:border-box}body{margin:0;text-align:center;background:#dcded6;color:#303c2d;font-family:"Times New Roman","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all}
+main{max-width:500px;margin:auto;background:#faf9f4}
+header{height:100svh;min-height:530px;max-height:1050px;position:relative;color:#fffbea;background:linear-gradient(#161d1455,transparent 45%,transparent 64%,#111909ae),url(cover.png) center 42%/cover}
+header small{display:block;padding-top:8svh;font-size:10px;letter-spacing:4px}
+h1{font:normal min(19vw,10svh,94px)/1 "Times New Roman",serif;margin:2svh 0 0;letter-spacing:-.055em}
+em{font:italic min(8vw,4svh,39px) Georgia,serif;display:block;margin-bottom:3px}
+aside{position:absolute;width:100%;bottom:4%;text-shadow:0 1px 5px #17190799}
+h2{font-size:21px;letter-spacing:2px;font-weight:400;margin:14px 0 28px}
+#names{margin:0 0 10px;letter-spacing:4px;font-size:23px}i{font:italic 22px Georgia}
+aside p{font:14px/1.8 sans-serif;letter-spacing:1px}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+.down{display:block;padding:13px;width:50px;margin:4px auto 0}
+.down:after{content:"";display:block;width:11px;height:11px;border:solid white;border-width:0 1px 1px 0;transform:rotate(45deg);margin:auto}
+section{padding:76px 16px}
+small{letter-spacing:3px;font-size:11px}
+p{margin:0;font:15px/2.15 "Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+strong{font-weight:500;font-size:17px}
+#letter p+p{border-top:1px solid #d8d9cb;padding-top:28px;margin-inline:auto;width:85%}
+#when,footer{background:#303d2c;color:#fcfaef}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);max-width:322px;margin:30px auto;font:17px/34px Georgia;gap:6px 0}
+.grid span:nth-child(7n+1){color:#f1bba4}
+.grid span:nth-child(-n+7){font:12px/34px sans-serif}
+b{border-radius:50%;background:#fff9e8;color:#34432e;width:34px;margin:auto;font-weight:400}
+.btn{display:block;border:1px solid currentColor;background:transparent;padding:15px;font:14px sans-serif;width:85%;max-width:310px;margin:24px auto 0}
+#map{background:#303d2c;color:white}#copy{margin-top:9px}
+#status{font:13px/2 sans-serif}
+.hall{font-size:17px}aside .hall{font-size:14px}
+footer{padding:40px 0;font:italic 18px Georgia,serif}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style><meta property="og:title" content="김하늘 ♥ 한봄 결혼합니다">
+<meta property="og:description" content="2029년 3월 17일 토요일 오후 1시 · 예시 웨딩홀 2층">
+<meta property="og:image" content="https://snack2180.github.io/Wedding/cover.png">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<script>if(window.self!==window.top)document.documentElement.classList.add('phone-preview')</script>
+<main>
+<header><small>TEST · 예시 정보입니다</small><h1><em>March</em>17 · 2029</h1>
+<aside><h2 id="names"></h2><p class="date"></p><p class="hall"></p><a href="#letter" class="down" aria-label="초대글 읽기"></a></aside></header><section id="letter"><small>INVITATION</small><h2>초대합니다</h2>
+<p>좋은 일이 생기면 가장 먼저 떠오르고<br>별일 없는 날에도 할 말이 많은 사람.<br><br>그 사람과 평생을 함께하기로 했습니다.<br><br>봄이 오는 길목에서<br>저희 두 사람이 결혼합니다.<br>오셔서 함께 웃어 주시면 참 좋겠습니다.</p><p style="margin-top:36px">김○○ · 박○○의 차남　<strong>김하늘</strong><br>한○○ · 정○○의 장녀　<strong>한봄</strong></p>
+</section>
+<section id="photos"><small>OUR MOMENTS</small><h2>우리의 순간들</h2>
+<div class="album"><button class="photo" aria-label="맞잡은 손 확대"></button><button class="photo" aria-label="베일과 두 사람 확대"></button><button class="photo" aria-label="부케 확대"></button><button class="photo" aria-label="노을 속 두 사람 확대"></button></div>
+<dialog><div class="photo" role="img"></div><button id="prev" aria-label="이전 사진">←</button><button id="close">닫기</button><button id="next" aria-label="다음 사진">→</button></dialog></section>
+<section id="when"><small>SATURDAY　·　1 PM</small><h2 id="month"></h2><div class="grid"></div><p class="date"></p><div id="count"></div><a class="btn" id="calendar" download="wedding.ics">달력에 일정 추가</a></section>
+<section><small>LOCATION</small><h2>오시는 길</h2><p class="hall"></p><p id="address"></p><a class="btn" target="_blank" rel="noopener" id="map">예시 지도 보기</a><button class="btn" id="copy">주소 복사</button><div role="status" id="status"></div></section>
+<section id="venue"><small>INFORMATION</small><h2>예식장 안내</h2>
+<p>예시 웨딩홀 <strong>2층</strong></p><p>차로 오시는 분은 예식장 주차장을 이용해 주세요.</p>
+<a href="#venue" target="_blank" rel="noopener" class="btn">테스트용 예시 장소입니다</a></section>
+<section><small>CONTACT</small><h2>연락하기</h2>
+<div class="row">신랑 김하늘<span style="margin-left:auto">연락처 비공개</span></div>
+<div class="row">신부 한봄<span style="margin-left:auto">연락처 비공개</span></div></section>
+<section id="gift"><small>WITH GRATITUDE</small><h2>마음 전하실 곳</h2>
+<details><summary>신랑 측</summary>예시은행　김하늘<div class="row"><span>•••-••••-••••</span><button disabled>비공개</button></div></details>
+<details><summary>신부 측</summary>예시은행　한봄<div class="row"><span>•••-••••-••••</span><button disabled>비공개</button></div></details>
+<div role="status" id="giftStatus"></div></section>
+<section id="book"><small>GUEST BOOK</small><h2>축하의 한마디</h2>
+<p id="mode"></p><form><input aria-label="이름" placeholder="이름" required maxlength="20"><textarea aria-label="축하 메시지" placeholder="두 사람에게 따뜻한 마음을 남겨주세요." maxlength="300" required rows="4"></textarea><button class="btn">글 남기기</button></form>
+<div role="status" id="result"></div><div id="posts"></div></section>
+<div class="photo end" role="img" aria-label="노을 아래 두 사람"></div>
+<footer><p>저희의 봄을 함께해 주셔서 감사합니다.</p><br>With love, <span id="signature"></span>
+<button class="btn" id="share">청첩장 공유하기</button><p id="shareNote" role="status"></p></footer>
+<button id="music" aria-pressed="false" aria-label="배경음악 재생">♫</button></main>
+<script>
+// 예식 정보 수정 (한국 시간)
+const couple=['김하늘','한봄'], day='2029-03-17', time='13:00', hall='예시 웨딩홀 2층', address='서울특별시 중구 세종대로 110';
+const $=s=>document.querySelector(s), d=new Date(day+'T00:00:00Z'), [y,m,n]=day.split('-').map(Number), h=Number(time.slice(0,2)), days='일월화수목금토';
+$('#names').innerHTML=couple.join(' <i>&amp;</i> ');
+$('#signature').textContent=couple.join(' & ');
+document.title=couple.join(' ♥ ')+' 결혼합니다';
+document.querySelectorAll('.date').forEach(el=>el.textContent=y+'년 '+m+'월 '+n+'일 '+days[d.getUTCDay()]+'요일 '+(h>=12?'오후 ':'오전 ')+(h%12||12)+'시'+(time.endsWith('00')?'':' '+time.slice(3)+'분'));
+document.querySelectorAll('.hall').forEach(el=>el.textContent=hall);
+$('#address').textContent=address;
+$('#map').href='https://map.naver.com/p/search/'+encodeURIComponent(address);
+$('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(address);$('#status').textContent='주소를 복사했습니다.'}catch{prompt('주소를 길게 눌러 복사해 주세요.',address)}};
+$('#month').textContent=y+'년 '+m+'월';
+$('.grid').innerHTML=[...days,...Array(new Date(Date.UTC(y,m-1,1)).getUTCDay()).fill(''),...Array.from({length:new Date(Date.UTC(y,m,0)).getUTCDate()},(_,i)=>i+1)].map(v=>v===n?'<b>'+v+'</b>':'<span>'+v+'</span>').join('');
+const stamp=t=>t.toISOString().replace(/[-:]/g,'').split('.')[0]+'Z',start=new Date(day+'T'+time+':00+09:00');
+$('#calendar').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Wedding//KO','BEGIN:VEVENT','UID:'+day+'-wedding@invitation.local','DTSTAMP:'+stamp(new Date()),'DTSTART:'+stamp(start),'SUMMARY:'+document.title,'LOCATION:'+hall+' '+address,'END:VEVENT','END:VCALENDAR',''].join('\r\n'));
+</script><script src="app.js"></script></html>
+
+

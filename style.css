@@ -1,0 +1,60 @@
+html.phone-preview{scrollbar-width:none}
+html.phone-preview::-webkit-scrollbar{display:none}
+section{padding:66px 7%}
+#photos,#venue,#gift{background:#eeede4}
+.album{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+button{border:none;background:transparent;font:inherit}
+.photo{display:block;width:100%;aspect-ratio:1;background:url(gallery.png) 0 0/201% auto}
+.album :nth-child(2){background-position:100% 0}
+.album :nth-child(3){background-position:0 100%}
+.album :nth-child(4),.end{background-position:100% 100%}
+dialog{padding:0;border:none;width:min(96vw,80svh,630px);background:#faf9f4;color:inherit}
+dialog::backdrop{background:#10130feb}
+dialog button{width:30%;padding:17px}
+#count{font:18px Georgia;margin:22px auto;color:#f4e5be}
+.row,details,article{border-top:1px solid #b8bcae;text-align:left;font:15px/1.8 sans-serif}
+.row{display:flex;align-items:center;padding:9px 0}
+.row a,.row button{padding:10px 12px;text-decoration:underline;text-underline-offset:5px}
+.row a:first-child,.row button{margin-left:auto}
+summary{padding:20px 0;cursor:pointer}
+details .row{border:0}
+input,textarea{font:16px/1.6 sans-serif;background:transparent;border:1px solid #babfaf;padding:12px;width:100%;margin-top:10px;color:inherit}
+form .btn{background:#354332;color:white;margin:8px auto 22px;width:100%;max-width:none}
+article{padding:18px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#mode,#shareNote{font:13px/1.7 sans-serif}
+#music{position:fixed;top:14px;right:max(12px,50% - 238px);background:#253423c9;color:white;border-radius:50%;width:44px;height:44px;font-size:20px}
+#music[aria-pressed=true]{background:#fff;color:#30452c}
+@media(prefers-reduced-motion:no-preference){
+header{animation:appear 1.3s}
+@keyframes appear{from{opacity:0;transform:translateY(12px)}}
+main>section,main>footer{position:relative;--paper:#faf9f4;background:var(--paper)}
+#photos,#venue,#gift{--paper:#eeede4}
+#when,main>footer{--paper:#303d2c}
+main>section::before,main>footer::before{
+ content:"";position:absolute;inset:auto 0 100%;height:clamp(24px,4svh,40px);
+ background:linear-gradient(to bottom,transparent,var(--paper));
+ pointer-events:none;
+}
+#music{z-index:2}
+@supports(animation-timeline:view()){
+ main>section,main>footer,main>header,.end{view-timeline-name:--scene}
+ main>section>:not(dialog),main>footer>*,header aside{
+  animation:blend linear both;
+  animation-timeline:--scene;
+  animation-range:cover 0% cover 100%;
+ }
+ main>section::before,main>footer::before{
+  animation:overlap linear both;
+  animation-timeline:--scene;
+  animation-range:entry 0% entry 65%;
+ }
+ .end{animation:reveal linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+ @keyframes blend{
+  0%{opacity:0;translate:0 22px}
+  17%,84%{opacity:1;translate:0 0}
+  100%{opacity:.12;translate:0 -12px}
+ }
+ @keyframes overlap{from{transform-origin:bottom;transform:scaleY(2)}to{transform-origin:bottom;transform:scaleY(1)}}
+ @keyframes reveal{from{opacity:.25}to{opacity:1}}
+}
+}
