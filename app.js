@@ -36,36 +36,64 @@ $('#share').onclick=async()=>{
 };
 // Wildflowers · Scott Buckley — 피아노와 스트링
 const song=new Audio();
-song.preload='none';
+song.preload='auto';
 song.src='wildflowers.mp3';
 song.loop=true;
 song.volume=.65;
 const musicButton=$('#music');
+let needsTap=false;
+function showMusicHint(label){
+ musicButton.textContent=label;
+ musicButton.ariaLabel=label;
+ musicButton.style.width='auto';
+ musicButton.style.padding='0 14px';
+ musicButton.style.fontSize='14px';
+ musicButton.style.borderRadius='24px';
+}
 function musicState(){
- musicButton.setAttribute('aria-pressed',String(!song.paused));
- musicButton.ariaLabel=song.paused?'Wildflowers · Scott Buckley 재생':'Wildflowers · Scott Buckley 일시정지';
- musicButton.textContent=song.paused?'♫':'Ⅱ';
+ const playing=!song.paused;
+ musicButton.setAttribute('aria-pressed',String(playing));
+ musicButton.removeAttribute('style');
+ musicButton.ariaLabel=playing?'Wildflowers · Scott Buckley 일시정지':'Wildflowers · Scott Buckley 재생';
+ musicButton.textContent=playing?'Ⅱ':'♫';
+ if(!playing && needsTap)showMusicHint('♫ 음악 켜기');
  musicButton.title=musicButton.ariaLabel;
 }
 let autoStart=true;
+const triggers=['touchend','click','keydown'];
 function stopAutoStart(){
  autoStart=false;
- for(const type of ['touchend','click','keydown'])document.removeEventListener(type,tryMusic,true);
+ for(const type of triggers)document.removeEventListener(type,tryMusic,true);
 }
-async function tryMusic(event){
- if(!autoStart || event?.target?.closest?.('#music') || (event?.type==='keydown' && !['Enter',' '].includes(event.key)))return;
- try{await song.play();stopAutoStart()}catch{musicState()}
+async function startSong(){
+ try{
+  const pending=song.play();
+  if(!song.paused)showMusicHint('음악 준비 중…');
+  await pending;
+  if(!song.paused){stopAutoStart();needsTap=false;musicState()}
+ }catch(error){
+  if(error.name==='AbortError'||!song.paused)return;
+  needsTap=true;
+  musicState();
+  if(error.name!=='NotAllowedError')showMusicHint('↻ 음악 다시 재생');
+ }
 }
-song.onplaying=()=>{stopAutoStart();musicState()};
+function tryMusic(event){
+ if(!autoStart || !song.paused || event.target?.closest?.('#music') || (event.type==='keydown' && !['Enter',' '].includes(event.key)))return;
+ startSong();
+}
+song.onplaying=()=>{stopAutoStart();needsTap=false;musicState()};
 song.onpause=musicState;
 musicState();
-musicButton.onclick=async()=>{
+musicButton.onclick=()=>{
  stopAutoStart();
- if(!song.paused){song.pause();return}
- try{await song.play()}catch{musicButton.textContent='↻';musicButton.ariaLabel='음악 다시 재생'}
+ needsTap=false;
+ if(!song.paused){song.pause();musicState();return}
+ if(song.error)song.load();
+ startSong();
 };
-for(const type of ['touchend','click','keydown'])document.addEventListener(type,tryMusic,{capture:true,passive:true});
-tryMusic();
+for(const type of triggers)document.addEventListener(type,tryMusic,{capture:true,passive:true});
+startSong();
 // Supabase 프로젝트 URL 및 공개용 키만 설정한다.
 const project='', publishableKey='';
 const online=!!(project&&publishableKey),local=location.protocol==='file:'||['localhost','127.0.0.1'].includes(location.hostname);
