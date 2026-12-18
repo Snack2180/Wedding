@@ -102,6 +102,17 @@ header:before{content:"";position:absolute;inset:9px;border:1px solid #c5ae8e88;
 @media(max-height:660px){.seal svg{width:155px!important}.seal:after{display:none}}
 </style>
 <script>if(window.self!==window.top)document.documentElement.classList.add('phone-preview')</script>
+<style>
+#venue .directions{animation:none;text-align:left;color:#4c3d2e;font:15px/1.85 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
+.directions h3{margin:30px 0 12px;padding:6px 14px;background:#ead8be;color:#50391f;border-radius:5px;font-size:16px;letter-spacing:.08em}
+.directions h4{margin:18px 0 4px;font-size:15px;text-wrap:balance}
+.directions p{font:inherit}
+.directions .parking{margin-top:10px;font-size:14px}
+.directions ul{margin:0;padding-left:1.15em}
+.directions li+li{margin-top:6px}
+.directions li::marker{color:#a38158}
+.directions strong{font-size:inherit;font-weight:700}
+</style>
 <main>
 <header><small>SAVE THE DATE</small><h1><em>March</em>20 · 2027</h1>
 <div class="seal"><svg aria-hidden="true" viewBox="0 0 320 145" style="width:min(56vw,255px);transform:rotate(-8deg);fill:none;stroke:#967555;stroke-linecap:round;stroke-linejoin:round;stroke-width:1.6"><path pathLength="1" d="M42 68 C5 25 150 -6 119 34 C104 56 64 117 35 107 C15 99 51 86 81 101 S161 142 215 109"/><path pathLength="1" d="M149 66 C132 55 105 103 127 100 C147 98 157 55 143 68 C132 83 155 85 172 67 Q154 138 195 69 C188 83 205 79 214 72 C233 55 211 56 202 79 C191 114 227 95 245 82 Q273 65 301 74"/></svg></div><aside><h2 id="names"></h2><p class="date"></p><p class="hall"></p><a href="#letter" class="down" aria-label="초대글 읽기"></a></aside></header><section id="letter"><small>INVITATION</small><h2>초대합니다</h2>
@@ -114,8 +125,22 @@ header:before{content:"";position:absolute;inset:9px;border:1px solid #c5ae8e88;
 <p>글로리아 웨딩 그룹 <strong>3층</strong></p>
 <div id="venueMap" style="height:245px;margin:18px 0 0;background:#eee4d6;border-radius:6px;overflow:hidden"></div>
 <a class="btn" style="margin:12px auto 22px" target="_blank" rel="noopener" id="map" href="https://naver.me/GUwSjbeY">네이버 지도에서 보기 ↗</a>
-<p>지하철 1호선 김대중컨벤션센터역에서 하차</p><p>차로 오시는 분은 예식장 주차장을 이용해 주세요.</p>
-<a href="https://www.gloriawedding.co.kr/" target="_blank" rel="noopener" class="btn">예식장 홈페이지 ↗</a></section>
+<div class="directions">
+<h3>주소</h3>
+<p>글로리아 웨딩그룹 또는<br>광주광역시 서구 상무대로 683<br>(마륵동 173-10)</p>
+<p class="parking">차로 오시는 분은 예식장 주차장을 이용해 주세요.</p>
+<h3>지하철</h3>
+<ul><li>김대중컨벤션센터(마륵)역 <strong>3번 출구</strong></li>
+<li>광주송정역 : KTX, SRT</li>
+<li>송정역에서 소태·녹동 방향 지하철 이용</li></ul>
+<h3>버스</h3>
+<h4>김대중컨벤션센터(마륵)역 하차</h4>
+<p>순환01, 좌석02, 송정19, 첨단20, 일곡38, 운림50, 상무62, 상무64, 대촌69, 송암73, 대촌270, 나주160, 함평500</p>
+<h4>광천 터미널(유스퀘어) → 김대중컨벤션센터역</h4>
+<p>순환01, 좌석02, 일곡38, 상무64, 함평500</p>
+<h4>공항 → 김대중컨벤션센터역</h4>
+<p>나주160</p>
+</div></section>
 <section id="book"><small>GUEST BOOK</small><h2>축하의 한마디</h2>
 <p id="mode">최근 축하 글 세 개를 소개합니다.</p>
 <p id="result" role="status"></p><div id="posts"></div>
