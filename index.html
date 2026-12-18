@@ -114,7 +114,8 @@ dialog::backdrop{background:#241b15e6}
 dialog button{width:30%;padding:17px}
 
 #venue .directions{animation:none;text-align:center;color:#4c3d2e;font:15px/1.85 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;word-break:keep-all}
-.directions h3{margin:30px 0 12px;padding:6px 14px;background:#ead8be;color:#50391f;border-radius:5px;font-size:16px;letter-spacing:.08em}
+.directions h3{position:relative;isolation:isolate;width:fit-content;margin:30px auto 12px;color:#50391f;font-size:17px;letter-spacing:.08em}
+.directions h3::before{content:"";position:absolute;z-index:-1;left:-.28em;right:-.22em;bottom:.28em;height:.62em;background:#e8cda5;transform:rotate(-1.8deg);clip-path:polygon(2% 8%,32% 3%,68% 8%,100% 0,97% 94%,62% 90%,26% 100%,0 92%)}
 .directions h4{margin:18px 0 4px;font-size:15px;text-wrap:balance}
 .directions p{font:inherit;text-wrap:balance}
 .directions .parking{margin-top:10px;font-size:14px}
@@ -129,10 +130,10 @@ dialog button{width:30%;padding:17px}
 <p style="text-wrap:balance;letter-spacing:-.025em">같은 생각, 같은 마음으로 지혜롭게 살겠습니다.<br>서로의 오늘이 되어주고,<br>서로의 내일을 함께 그려가려 합니다.<br><br>저희의 가장 빛나는 시작을<br>소중한 분들과 함께 나누고 싶습니다.<br>오셔서 따뜻한 축복을 더해 주세요.</p><p style="margin-top:36px">채명석 · 이수연의 차남　<strong>채수천</strong><br>이만호 · 서인숙의 장녀　<strong>이지은</strong></p>
 </section>
 
+<section id="when"><small>SATURDAY　·　1 PM</small><h2 id="month"></h2><div class="grid"></div><p class="date"></p><div id="count"></div><a class="btn" id="calendar" download="wedding.ics">달력에 일정 추가</a></section>
 <section id="photos"><small>OUR MOMENTS</small><h2>우리의 순간들</h2>
 <div class="album"><button class="photo" aria-label="맞잡은 손 확대"></button><button class="photo" aria-label="베일과 두 사람 확대"></button><button class="photo" aria-label="부케 확대"></button><button class="photo" aria-label="노을 속 두 사람 확대"></button></div>
 <dialog><div class="photo" role="img"></div><button id="prev" aria-label="이전 사진">←</button><button id="close">닫기</button><button id="next" aria-label="다음 사진">→</button></dialog></section>
-<section id="when"><small>SATURDAY　·　1 PM</small><h2 id="month"></h2><div class="grid"></div><p class="date"></p><div id="count"></div><a class="btn" id="calendar" download="wedding.ics">달력에 일정 추가</a></section>
 <section><small>LOCATION</small><h2>오시는 길</h2><p class="hall"></p><p id="address"></p><button class="btn" id="copy">주소 복사</button><div role="status" id="status"></div></section>
 <section id="venue"><small>INFORMATION</small><h2>예식장 안내</h2>
 <p>글로리아 웨딩 그룹 <strong>3층</strong></p>
