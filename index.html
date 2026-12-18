@@ -109,9 +109,12 @@ header:before{content:"";position:absolute;inset:9px;border:1px solid #c5ae8e88;
 </section>
 
 <section id="when"><small>SATURDAY　·　1 PM</small><h2 id="month"></h2><div class="grid"></div><p class="date"></p><div id="count"></div><a class="btn" id="calendar" download="wedding.ics">달력에 일정 추가</a></section>
-<section><small>LOCATION</small><h2>오시는 길</h2><p class="hall"></p><p id="address"></p><a class="btn" target="_blank" rel="noopener" id="map">네이버 지도에서 보기</a><button class="btn" id="copy">주소 복사</button><div role="status" id="status"></div></section>
+<section><small>LOCATION</small><h2>오시는 길</h2><p class="hall"></p><p id="address"></p><button class="btn" id="copy">주소 복사</button><div role="status" id="status"></div></section>
 <section id="venue"><small>INFORMATION</small><h2>예식장 안내</h2>
-<p>글로리아 웨딩 그룹 <strong>3층</strong></p><p>차로 오시는 분은 예식장 주차장을 이용해 주세요.</p>
+<p>글로리아 웨딩 그룹 <strong>3층</strong></p>
+<div id="venueMap" style="height:245px;margin:18px 0 0;background:#eee4d6;border-radius:6px;overflow:hidden"></div>
+<a class="btn" style="margin:12px auto 22px" target="_blank" rel="noopener" id="map" href="https://naver.me/GUwSjbeY">네이버 지도에서 보기 ↗</a>
+<p>지하철 1호선 김대중컨벤션센터역에서 하차</p><p>차로 오시는 분은 예식장 주차장을 이용해 주세요.</p>
 <a href="https://www.gloriawedding.co.kr/" target="_blank" rel="noopener" class="btn">예식장 홈페이지 ↗</a></section>
 <section id="book"><small>GUEST BOOK</small><h2>축하의 한마디</h2>
 <p id="mode">최근 축하 글 세 개를 소개합니다.</p>
@@ -122,7 +125,7 @@ header:before{content:"";position:absolute;inset:9px;border:1px solid #c5ae8e88;
 <style>#posts article{white-space:normal}#posts time{float:right;font-size:12px}#posts article div{white-space:pre-wrap;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}</style>
 <script src="guestbook.js?v=1" defer></script>
 <footer><p>저희의 봄을 함께해 주셔서 감사합니다.</p><br>With love, <span id="signature"></span>
-<button class="btn" id="share">청첩장 공유하기</button><p id="shareNote" role="status"></p><p style="font:12px/1.9 sans-serif;margin:24px 12px 0"><a href="https://www.youtube.com/watch?v=xcCvM6-vHaA" target="_blank" rel="noopener">♫ Wildflowers</a> · <a href="https://www.scottbuckley.com.au/library/wildflowers/">Scott Buckley</a><br><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 음량 및 압축률 조정</p></footer>
+<button class="btn" id="share">청첩장 공유하기</button><p id="shareHelp" style="font:13px/1.8 sans-serif;margin-top:10px">공유 목록에서 카카오톡을 선택해 주세요.</p><button id="copyLink" style="padding:12px;font:14px sans-serif;text-decoration:underline">청첩장 링크 복사</button><p id="shareNote" role="status"></p><p style="font:12px/1.9 sans-serif;margin:24px 12px 0"><a href="https://www.youtube.com/watch?v=xcCvM6-vHaA" target="_blank" rel="noopener">♫ Wildflowers</a> · <a href="https://www.scottbuckley.com.au/library/wildflowers/">Scott Buckley</a><br><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · 음량 및 압축률 조정</p></footer>
 <button id="music" aria-pressed="false" aria-label="배경음악 재생">♫</button></main>
 <script>
 // 예식 정보 수정 (한국 시간)
@@ -134,7 +137,7 @@ document.title=couple.join(' ♥ ')+' 결혼합니다';
 document.querySelectorAll('.date').forEach(el=>el.textContent=y+'년 '+m+'월 '+n+'일 '+days[d.getUTCDay()]+'요일 '+(h>=12?'오후 ':'오전 ')+(h%12||12)+'시'+(time.endsWith('00')?'':' '+time.slice(3)+'분'));
 document.querySelectorAll('.hall').forEach(el=>el.textContent=hall);
 $('#address').textContent=address;
-$('#map').href='https://map.naver.com/p/search/'+encodeURIComponent(address);
+
 $('#copy').onclick=async()=>{try{await navigator.clipboard.writeText(address);$('#status').textContent='주소를 복사했습니다.'}catch{prompt('주소를 길게 눌러 복사해 주세요.',address)}};
 $('#month').textContent=y+'년 '+m+'월';
 $('.grid').innerHTML=[...days,...Array(new Date(Date.UTC(y,m-1,1)).getUTCDay()).fill(''),...Array.from({length:new Date(Date.UTC(y,m,0)).getUTCDate()},(_,i)=>i+1)].map(v=>v===n?'<b>'+v+'</b>':'<span>'+v+'</span>').join('');
@@ -152,11 +155,51 @@ async function copyValue(value,target){
  try{await navigator.clipboard.writeText(value);$(target).textContent='복사했습니다.'}
  catch{prompt('길게 눌러 복사해 주세요.',value)}
 }
+const kakaoKey='',naverClientId='';
+const publicUrl='https://snack2180.github.io/Wedding/';
+function sdk(src,onload,onerror){
+ const tag=document.createElement('script');
+ tag.src=src;tag.onload=onload;tag.onerror=onerror;document.head.append(tag);
+}
+function venueFallback(){
+ const frame=document.createElement('iframe');
+ frame.title='글로리아웨딩홀 위치 지도';frame.loading='lazy';
+ frame.src='https://www.google.com/maps?q='+encodeURIComponent(address)+'&output=embed';
+ frame.style.cssText='width:100%;height:100%;border:0';
+ frame.referrerPolicy='strict-origin-when-cross-origin';
+ $('#venueMap').replaceChildren(frame);
+}
+if(naverClientId){
+ window.navermap_authFailure=venueFallback;
+ sdk('https://oapi.map.naver.com/openapi/v3/maps.js?ncpKeyId='+encodeURIComponent(naverClientId)+'&submodules=geocoder',()=>{
+  const maps=naver.maps;
+  maps.Service.geocode({query:address},(status,res)=>{
+   const point=res?.v2?.addresses?.[0];
+   if(status!==maps.Service.Status.OK||!point)return venueFallback();
+   const position=new maps.LatLng(Number(point.y),Number(point.x));
+   const map=new maps.Map('venueMap',{center:position,zoom:16,zoomControl:true,scrollWheel:false});
+   new maps.Marker({map,position,title:hall});
+  });
+ },venueFallback);
+}else venueFallback();
+const copyLink=()=>copyValue(publicUrl,'#shareNote');
+$('#copyLink').onclick=copyLink;
+if(!navigator.share)$('#shareHelp').textContent='링크를 복사해 카카오톡 대화창에 붙여넣어 주세요.';
+if(kakaoKey)sdk('https://t1.kakaocdn.net/kakao_js_sdk/2.8.5/kakao.min.js',()=>{
+ Kakao.init(kakaoKey);
+ $('#share').textContent='카카오톡으로 청첩장 공유';
+ $('#shareHelp').textContent='';
+});
 $('#share').onclick=async()=>{
- if(location.protocol==='file:'){$('#shareNote').textContent='웹에 게시한 뒤 링크를 공유할 수 있습니다.';return}
- try{if(navigator.share)return await navigator.share({title:document.title,text:document.title,url:location.href})}
+ if(window.Kakao?.isInitialized()){
+  try{
+   await Kakao.Share.sendDefault({objectType:'text',text:document.title+'\n'+$('.date').textContent+'\n'+hall,link:{mobileWebUrl:publicUrl,webUrl:publicUrl},buttonTitle:'청첩장 보기'});
+   return;
+  }catch{ $('#shareNote').textContent='카카오톡 연결이 어렵습니다. 링크를 복사해 주세요.';return }
+ }
+ try{if(navigator.share)return await navigator.share({title:document.title,text:document.title,url:publicUrl})}
  catch(e){if(e.name==='AbortError')return}
- await copyValue(location.href,'#shareNote');
+ await copyLink();
 };
 // Wildflowers · Scott Buckley — 피아노와 스트링
 const song=new Audio();
@@ -221,7 +264,7 @@ startSong();
 // 짧은 탭에만 반응하고 드래그, 선택, 기본 컨트롤 동작은 유지한다.
 const pageStops=[...document.querySelectorAll('main > section, main > .end')];
 let tapStart=null;
-const interactive='a,button,input,textarea,select,label,details,dialog,form,[contenteditable]';
+const interactive='a,button,input,textarea,select,label,details,dialog,form,#venueMap,[contenteditable]';
 document.addEventListener('pointerdown',e=>{
  tapStart=e.isPrimary && e.button===0 && !e.target.closest(interactive)
   ? {x:e.clientX,y:e.clientY,time:e.timeStamp,scroll:window.scrollY}:null;
